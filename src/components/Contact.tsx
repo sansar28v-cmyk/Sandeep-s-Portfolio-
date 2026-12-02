@@ -36,9 +36,10 @@ export const Contact: React.FC<ContactProps> = ({
   return (
     <section
       aria-label="Contact"
-      className="relative flex min-h-screen items-center bg-architectural-grid py-16 md:py-28"
+      data-build-section="contact"
+      className="relative flex min-h-[100svh] items-center bg-architectural-grid py-16 md:py-28"
     >
-      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 md:px-10">
+      <div className="mx-auto w-full max-w-[1320px] px-[clamp(16px,4vw,64px)]">
         <WireframeReveal
           reducedMotion={reducedMotion}
           delay={0.06}
@@ -53,11 +54,13 @@ export const Contact: React.FC<ContactProps> = ({
                 {content.contactSection.eyebrow}
               </span>
 
-              <SplitHeading
-                lines={[content.contactSection.heading]}
-                reducedMotion={reducedMotion}
-                className="text-[2.65rem] min-[400px]:text-5xl sm:text-7xl md:text-8xl lg:text-[7.2rem] text-[#f2efe6]"
-              />
+              <div data-build="heading">
+                <SplitHeading
+                  lines={[content.contactSection.heading]}
+                  reducedMotion={reducedMotion}
+                  className="text-[2.65rem] min-[400px]:text-5xl sm:text-7xl md:text-8xl lg:text-[7.2rem] text-[#f2efe6]"
+                />
+              </div>
 
               <p
                 data-inspectable="CONTACT_SUBTEXT"
@@ -79,12 +82,13 @@ export const Contact: React.FC<ContactProps> = ({
               )}
             </div>
 
-            {/* Action Buttons: 2x2 grid on phones, inline row on sm+ */}
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5 pt-1 sm:pt-2">
+            {/* Action Buttons: full-width stack on tiny phones, 2x2 on mobile, centered/inline row on sm+ */}
+            <div className="grid grid-cols-1 min-[400px]:grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 sm:gap-3.5 pt-1 sm:pt-2">
               <a
                 href={emailHref}
                 onClick={(e) => handleAction(e, content.links.email)}
                 data-inspectable="CONTACT_EMAIL_BTN"
+                data-build="button"
                 className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-[var(--accent)] px-3.5 sm:px-6 py-3 sm:py-3.5 font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.06em] sm:tracking-[0.08em] text-[#0a0a0a] accent-transition transition-transform duration-200 hover:-translate-y-1 hover:-rotate-1"
               >
                 <Mail className="h-4 w-4 shrink-0" />
@@ -152,6 +156,7 @@ export const Contact: React.FC<ContactProps> = ({
                 }
                 onClick={(e) => handleAction(e, content.links.resume)}
                 data-inspectable="CONTACT_RESUME_BTN"
+                data-build="button"
                 className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md border border-[#262626] bg-[#0a0a0a] px-3.5 sm:px-5 py-3 sm:py-3.5 font-mono text-xs sm:text-sm font-medium uppercase tracking-[0.06em] sm:tracking-[0.08em] text-[#8a8a85] hover:text-[#f2efe6] transition-all duration-200 hover:-translate-y-1 hover:border-[var(--accent)]"
               >
                 <FileDown className="h-4 w-4 shrink-0 text-[var(--accent)]" />

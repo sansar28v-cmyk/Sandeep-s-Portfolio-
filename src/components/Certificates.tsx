@@ -25,6 +25,7 @@ const CertificateGroupCard: React.FC<{
     >
       <div
         data-inspectable={`CERT_GROUP_${group.id.toUpperCase().replace(/-/g, "_")}`}
+        data-build="card"
         className="flex h-full flex-col rounded-xl border border-[#262626] bg-[#141414] p-4 sm:p-6"
       >
         {/* Group heading + count badge */}
@@ -92,7 +93,7 @@ const CertificateGroupCard: React.FC<{
                       }
                     }}
                     aria-label={`View certificate: ${cert.title}`}
-                    className="accent-transition inline-flex w-full sm:w-auto min-h-[40px] sm:min-h-[36px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded bg-[var(--accent)] px-3 py-2 sm:py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0a0a0a] transition-transform hover:-translate-y-0.5"
+                    className="accent-transition inline-flex w-full sm:w-auto min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded bg-[var(--accent)] px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0a0a0a] transition-transform hover:-translate-y-0.5"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     <span>View</span>
@@ -127,9 +128,10 @@ export const Certificates: React.FC<CertificatesProps> = ({ reducedMotion }) => 
   return (
     <section
       id="certificates"
+      data-build-section="certificates"
       className="relative border-b border-[#262626] py-16 md:py-28"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
+      <div className="mx-auto max-w-[1320px] px-[clamp(16px,4vw,64px)]">
         {/* Section header */}
         <div className="mb-8 flex flex-col justify-between gap-4 md:mb-16 md:flex-row md:items-end md:gap-6">
           <div className="space-y-3">
@@ -139,11 +141,13 @@ export const Certificates: React.FC<CertificatesProps> = ({ reducedMotion }) => 
             >
               {content.certificatesSection.eyebrow}
             </span>
-            <SplitHeading
-              lines={[content.certificatesSection.heading]}
-              reducedMotion={reducedMotion}
-              className="text-[2.65rem] min-[400px]:text-5xl text-[#f2efe6] sm:text-6xl md:text-7xl lg:text-8xl"
-            />
+            <div data-build="heading">
+              <SplitHeading
+                lines={[content.certificatesSection.heading]}
+                reducedMotion={reducedMotion}
+                className="text-[2.65rem] min-[400px]:text-5xl text-[#f2efe6] sm:text-6xl md:text-7xl lg:text-8xl"
+              />
+            </div>
           </div>
           <p
             data-inspectable="CERTIFICATES_SUBLINE"
@@ -244,7 +248,7 @@ export const Certificates: React.FC<CertificatesProps> = ({ reducedMotion }) => 
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Open original file"
-                  className="inline-flex h-9 items-center gap-1.5 rounded border border-[#262626] bg-[#0a0a0a] px-2.5 font-mono text-xs text-[#f2efe6] hover:border-[var(--accent)] sm:px-3"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded border border-[#262626] bg-[#0a0a0a] px-3 font-mono text-xs text-[#f2efe6] hover:border-[var(--accent)]"
                 >
                   {isPdf ? (
                     <FileText className="h-3.5 w-3.5 text-[var(--accent)]" />
@@ -258,14 +262,14 @@ export const Certificates: React.FC<CertificatesProps> = ({ reducedMotion }) => 
                   type="button"
                   onClick={() => setActiveCert(null)}
                   aria-label="Close certificate"
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded border border-[#262626] bg-[#0a0a0a] text-[#f2efe6] hover:border-[var(--accent)]"
+                  className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded border border-[#262626] bg-[#0a0a0a] text-[#f2efe6] hover:border-[var(--accent)]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
             </div>
 
-            <div className="flex min-h-[200px] flex-1 items-center justify-center overflow-auto bg-[#0a0a0a] p-2 sm:min-h-[320px] sm:p-4">
+            <div className="flex min-h-[200px] flex-1 items-center justify-center overflow-auto overscroll-contain bg-[#0a0a0a] p-2 sm:min-h-[320px] sm:p-4">
               {isPdf ? (
                 <iframe
                   src={activeCert.fileUrl}

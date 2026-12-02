@@ -4,7 +4,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { AccentOption, content } from "./data/content";
 import { useReducedMotion } from "./hooks/useReducedMotion";
-import { Preloader } from "./components/Preloader";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { About } from "./components/About";
@@ -20,7 +19,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function App() {
   const reducedMotion = useReducedMotion();
-  const [preloaderDone, setPreloaderDone] = useState<boolean>(reducedMotion);
+  const preloaderDone = true;
   const [activeAccent, setActiveAccent] = useState<AccentOption>(
     content.accents[0]
   );
@@ -99,13 +98,6 @@ export function App() {
     };
   }, []);
 
-  const handlePreloaderComplete = useCallback(() => {
-    setPreloaderDone(true);
-    requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
-  }, []);
-
   const handleNavigate = useCallback(
     (href: string) => {
       if (href === "#top") {
@@ -135,13 +127,7 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-[#0a0a0a] text-[#f2efe6] selection:bg-[var(--accent)] selection:text-[#0a0a0a]">
-      {/* Preloader (0 -> 100 accent counter) */}
-      <Preloader
-        reducedMotion={reducedMotion}
-        onComplete={handlePreloaderComplete}
-      />
-
-      {/* Global Interaction Layer 1: Autonomous 24-Cursor Swarm */}
+      {/* Global Interaction Layer 1: Autonomous Cursor Crowd */}
       <CursorSwarm
         accentHex={activeAccent.hex}
         reducedMotion={reducedMotion}

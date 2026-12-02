@@ -75,13 +75,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
           : "bg-[#0a0a0a]/92 backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex h-16 md:h-[72px] max-w-[1440px] items-center justify-between gap-2 px-3.5 sm:px-6 md:px-10">
+      <div className="mx-auto flex min-h-[64px] md:min-h-[72px] max-w-[1320px] items-center justify-between gap-2 px-[clamp(16px,4vw,64px)] pt-[env(safe-area-inset-top)]">
         {/* Brand */}
         <a
           href="#top"
           onClick={(e) => handleLinkClick(e, "#top")}
           data-inspectable="NAV_BRAND"
-          className="shrink-0 font-display text-xl md:text-2xl tracking-tight text-[#f2efe6] hover:text-[var(--accent)] accent-transition"
+          className="inline-flex min-h-[44px] items-center shrink-0 font-display text-xl md:text-2xl tracking-tight text-[#f2efe6] hover:text-[var(--accent)] accent-transition"
         >
           {content.nav.brand}
         </a>
@@ -89,7 +89,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
         {/* Desktop Nav Links */}
         <nav
           aria-label="Primary"
-          className="hidden md:flex items-center gap-7 font-mono text-xs uppercase tracking-[0.12em]"
+          className="hidden md:flex items-center gap-5 font-mono text-xs uppercase tracking-[0.12em]"
         >
           {content.nav.links.map((item) => (
             <a
@@ -97,10 +97,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
               href={item.href}
               onClick={(e) => handleLinkClick(e, item.href)}
               data-inspectable="NAV_LINK"
-              className="text-[#c2bfb6] hover:text-[#f2efe6] transition-colors py-1 relative group"
+              className="inline-flex min-h-[44px] items-center px-1.5 text-[#c2bfb6] hover:text-[#f2efe6] transition-colors relative group"
             >
               {item.label}
-              <span className="absolute left-0 bottom-0 h-[1.5px] w-0 bg-[var(--accent)] transition-all duration-300 group-hover:w-full" />
+              <span className="absolute left-1.5 right-1.5 bottom-2 h-[1.5px] w-0 bg-[var(--accent)] transition-all duration-300 group-hover:w-[calc(100%-12px)]" />
             </a>
           ))}
         </nav>
@@ -111,7 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             href="#contact"
             onClick={(e) => handleLinkClick(e, "#contact")}
             data-inspectable="STATUS_PILL"
-            className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full border border-[#262626] bg-[#141414] px-2.5 sm:px-3 py-1.5 font-mono text-[10px] sm:text-[11px] text-[#f2efe6] hover:border-[var(--accent)] accent-transition"
+            className="inline-flex min-h-[44px] items-center gap-1.5 sm:gap-2 rounded-full border border-[#262626] bg-[#141414] px-3 sm:px-3.5 py-2 font-mono text-[11px] text-[#f2efe6] hover:border-[var(--accent)] accent-transition"
           >
             <span className="relative flex h-2 w-2 shrink-0">
               <span className="animate-pulse-dot absolute inline-flex h-full w-full rounded-full bg-[var(--accent)]" />
@@ -128,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex md:hidden h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#262626] bg-[#141414] text-[#f2efe6] active:scale-95 hover:border-[var(--accent)] cursor-pointer"
+            className="inline-flex md:hidden h-11 w-11 shrink-0 items-center justify-center rounded-md border border-[#262626] bg-[#141414] text-[#f2efe6] active:scale-95 hover:border-[var(--accent)] cursor-pointer"
           >
             {mobileOpen ? (
               <X className="h-4 w-4 text-[var(--accent)]" />

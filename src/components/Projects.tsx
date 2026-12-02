@@ -349,9 +349,10 @@ export const Projects: React.FC<ProjectsProps> = ({ reducedMotion }) => {
   return (
     <section
       id="work"
+      data-build-section="work"
       className="relative border-b border-[#262626] py-16 md:py-28"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
+      <div className="mx-auto max-w-[1320px] px-[clamp(16px,4vw,64px)]">
         {/* Heading + Subline */}
         <div className="mb-8 sm:mb-12 md:mb-16 flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6">
           <div className="space-y-3">
@@ -361,11 +362,13 @@ export const Projects: React.FC<ProjectsProps> = ({ reducedMotion }) => {
             >
               {content.projectsSection.eyebrow}
             </span>
-            <SplitHeading
-              lines={[content.projectsSection.heading]}
-              reducedMotion={reducedMotion}
-              className="text-[2.65rem] min-[400px]:text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#f2efe6]"
-            />
+            <div data-build="heading">
+              <SplitHeading
+                lines={[content.projectsSection.heading]}
+                reducedMotion={reducedMotion}
+                className="text-[2.65rem] min-[400px]:text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#f2efe6]"
+              />
+            </div>
           </div>
           <p
             data-inspectable="PROJECTS_SUBLINE"
@@ -398,12 +401,13 @@ export const Projects: React.FC<ProjectsProps> = ({ reducedMotion }) => {
               >
                 <article
                   data-inspectable={`PROJECT_CARD_${idx + 1}`}
+                  data-build="card"
                   onMouseEnter={handleCardEnter}
                   onMouseLeave={handleCardLeave}
                   className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-[#262626] bg-[#141414] transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[var(--accent)] hover:shadow-[0_18px_40px_-18px_rgba(var(--accent-rgb),0.22)]"
                 >
                   {/* Illustrated SVG Thumbnail */}
-                  <div className="relative">
+                  <div className="relative" data-build="image">
                     <ProjectIllustration
                       variant={project.artwork}
                       featured={project.featured}
@@ -428,7 +432,7 @@ export const Projects: React.FC<ProjectsProps> = ({ reducedMotion }) => {
                       <h3 className="font-display text-2xl sm:text-3xl tracking-tight text-[#f2efe6] uppercase break-words">
                         {project.title}
                       </h3>
-                      <p className="text-sm sm:text-base text-[#8a8a85] leading-relaxed break-words">
+                      <p data-build="text" className="text-sm sm:text-base text-[#8a8a85] leading-relaxed break-words">
                         {project.description}
                       </p>
                     </div>
@@ -452,7 +456,7 @@ export const Projects: React.FC<ProjectsProps> = ({ reducedMotion }) => {
                           {project.liveUrl && (
                             <a
                               {...linkProps(project.liveUrl, `#${project.id}-live`)}
-                              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded bg-[var(--accent)] min-h-[42px] sm:min-h-[36px] px-3.5 py-2 sm:py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0a0a0a] accent-transition transition-transform hover:-translate-y-0.5"
+                              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded bg-[var(--accent)] min-h-[44px] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0a0a0a] accent-transition transition-transform hover:-translate-y-0.5"
                             >
                               <span>Live</span>
                               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -461,7 +465,7 @@ export const Projects: React.FC<ProjectsProps> = ({ reducedMotion }) => {
                           {project.githubUrl && (
                             <a
                               {...linkProps(project.githubUrl, `#${project.id}-github`)}
-                              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded border border-[#262626] bg-[#0a0a0a] min-h-[42px] sm:min-h-[36px] px-3.5 py-2 sm:py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-[#f2efe6] transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]"
+                              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded border border-[#262626] bg-[#0a0a0a] min-h-[44px] px-4 py-2 font-mono text-[11px] font-medium uppercase tracking-wider text-[#f2efe6] transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]"
                             >
                               <svg
                                 viewBox="0 0 24 24"

@@ -139,11 +139,15 @@ export const InspectOverlay: React.FC<InspectOverlayProps> = ({ onInspect }) => 
   if (!box) return null;
 
   const vw = typeof window !== "undefined" ? window.innerWidth : 1024;
-  const badgeNearBottom =
-    typeof window !== "undefined" && box.top + box.height > window.innerHeight - 38;
-  const centerX = box.left + box.width / 2;
+  const vh = typeof window !== "undefined" ? window.innerHeight : 900;
+  const clampedLeft = Math.max(4, box.left - 2);
+  const clampedTop = Math.max(4, box.top - 2);
+  const clampedWidth = Math.min(box.width + 4, Math.max(12, vw - clampedLeft - 4));
+  const clampedHeight = Math.min(box.height + 4, Math.max(12, vh - clampedTop - 4));
+  const badgeNearBottom = clampedTop + clampedHeight > vh - 38;
+  const centerX = clampedLeft + clampedWidth / 2;
   const clampedCenterX = Math.max(44, Math.min(vw - 44, centerX));
-  const offsetFromLeft = clampedCenterX - (box.left - 2);
+  const offsetFromLeft = clampedCenterX - clampedLeft;
 
   return (
     <div
@@ -153,10 +157,10 @@ export const InspectOverlay: React.FC<InspectOverlayProps> = ({ onInspect }) => 
       <div
         className="fixed border border-[var(--accent)] transition-[border-color] duration-200"
         style={{
-          top: `${box.top - 2}px`,
-          left: `${box.left - 2}px`,
-          width: `${box.width + 4}px`,
-          height: `${box.height + 4}px`,
+          top: `${clampedTop}px`,
+          left: `${clampedLeft}px`,
+          width: `${clampedWidth}px`,
+          height: `${clampedHeight}px`,
         }}
       >
         {/* 8 Figma-style corner & mid-edge handles */}

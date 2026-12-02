@@ -506,7 +506,6 @@ export const FinaleSequence: React.FC<FinaleSequenceProps> = ({
 
     let pointerX = -9999;
     let pointerY = -9999;
-    let pointerAt = -1e9;
     let springWasOn = false;
 
     let sheetState = 0; // 0 = at rest, 1 = folding, 2 = gone
@@ -569,6 +568,19 @@ export const FinaleSequence: React.FC<FinaleSequenceProps> = ({
         delayIn[i] = 0.55 * seedA[i] + 0.45 * (s.xs[k] / s.width);
       }
       sizeWord = clamp(s.spacing * 2.2, 5.5, 15);
+      // Share evenly-spread letter targets so DOM swarm cursors also join SANDEEP
+      const sampleCount = 32;
+      const step = Math.max(1, Math.floor(m / sampleCount));
+      const wordPoints: { dx: number; dy: number }[] = [];
+      for (let j = 0; j < sampleCount; j++) {
+        const k = order[(j * step) % m];
+        wordPoints.push({
+          dx: s.xs[k] - s.width / 2,
+          dy: s.ys[k] - s.height / 2,
+        });
+      }
+      (window as unknown as Record<string, unknown>).__FINALE_WORD_TARGETS__ =
+        wordPoints;
       layoutStarts();
     };
 
@@ -796,8 +808,8 @@ export const FinaleSequence: React.FC<FinaleSequenceProps> = ({
         ctx.globalAlpha = 1;
       }
 
-      // Real mouse pushes the cursors apart; they spring back
-      const springOn = !coarse && now - pointerAt < 2600;
+      // Mouse push disabled per v6: real mouse has zero effect on swarm cursors
+      const springOn = false;
       if (!springOn && springWasOn) {
         offX.fill(0);
         offY.fill(0);
@@ -1161,14 +1173,6 @@ export const FinaleSequence: React.FC<FinaleSequenceProps> = ({
     };
     window.addEventListener("resize", onResize);
 
-    const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      pointerX = e.clientX;
-      pointerY = e.clientY;
-      pointerAt = performance.now();
-    };
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-
     const pinObserver = new ResizeObserver(() => syncPin());
     pinObserver.observe(pin);
 
@@ -1184,7 +1188,6 @@ export const FinaleSequence: React.FC<FinaleSequenceProps> = ({
       disposed = true;
       window.clearTimeout(resizeTimer);
       window.removeEventListener("resize", onResize);
-      window.removeEventListener("pointermove", onPointerMove);
       pinObserver.disconnect();
       viewObserver.disconnect();
       gsap.ticker.remove(tick);

@@ -98,6 +98,7 @@ const StatCounterCard: React.FC<{
     <div
       ref={cardRef}
       data-inspectable="HERO_STAT"
+      data-build="stat"
       className="flex items-center gap-4 rounded-lg border border-[#262626] bg-[#141414]/90 p-3.5 sm:block sm:p-4"
     >
       <div
@@ -191,17 +192,19 @@ export const Hero: React.FC<HeroProps> = ({
     <section
       id="top"
       ref={sectionRef}
-      className="relative min-h-screen overflow-hidden border-b border-[#262626] bg-architectural-grid pb-14 pt-20 sm:pb-16 sm:pt-24 md:pb-24 md:pt-28"
+      data-build-section="hero"
+      className="relative min-h-[100svh] overflow-hidden border-b border-[#262626] bg-architectural-grid pb-14 pt-20 sm:pb-16 sm:pt-24 md:pb-24 md:pt-28"
     >
-      {/* Giant ~22vw ENGINEER positioned cleanly below the fixed header */}
+      {/* Giant ENGINEER positioned cleanly below the fixed header */}
       <div
         ref={headlineWrapRef}
         data-inspectable="HERO_DISPLAY_WORD"
+        data-build="heading"
         className="relative z-10 w-full select-none overflow-hidden px-2 pt-1 sm:pt-2 text-center will-change-transform"
       >
         <h1
           aria-label={content.hero.headlineWord}
-          className="font-display text-[21.5vw] leading-[0.86] tracking-[-0.035em] text-[#f2efe6] uppercase whitespace-nowrap"
+          className="font-display text-[clamp(3.75rem,20.5vw,19.5rem)] leading-[0.86] tracking-[-0.035em] text-[#f2efe6] uppercase whitespace-nowrap"
         >
           {content.hero.headlineWord.split("").map((ch, idx) => (
             <span key={idx} className="inline-block overflow-hidden align-top">
@@ -214,7 +217,7 @@ export const Hero: React.FC<HeroProps> = ({
       </div>
 
       {/* Main Two-Column Content Grid */}
-      <div className="relative z-20 mx-auto mt-6 sm:mt-8 md:mt-12 max-w-[1440px] px-4 sm:px-6 md:px-10">
+      <div className="relative z-20 mx-auto mt-6 sm:mt-8 md:mt-12 max-w-[1320px] px-[clamp(16px,4vw,64px)]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* LEFT COLUMN */}
           <div className="contents lg:block lg:col-span-7 lg:space-y-6">
@@ -253,6 +256,7 @@ export const Hero: React.FC<HeroProps> = ({
                 {/* Short intro paragraph (placeholder from content.ts) */}
                 <p
                   data-inspectable="BIO_INTRO"
+                  data-build="text"
                   className="max-w-2xl text-base sm:text-lg leading-relaxed text-[#8a8a85]"
                 >
                   {content.hero.introParagraph}
@@ -266,7 +270,7 @@ export const Hero: React.FC<HeroProps> = ({
                   <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8a8a85]">
                     Accent
                   </span>
-                  <div className="flex items-center gap-1 lg:gap-2.5">
+                  <div className="flex items-center gap-0.5 sm:gap-1">
                     {content.accents.map((acc) => {
                       const active = acc.id === activeAccent.id;
                       return (
@@ -275,14 +279,16 @@ export const Hero: React.FC<HeroProps> = ({
                           type="button"
                           onClick={() => onSelectAccent(acc)}
                           aria-label={`Set accent colour to ${acc.label}`}
+                          aria-pressed={active}
                           title={acc.label}
-                          className="group relative flex h-9 w-9 lg:h-5 lg:w-5 items-center justify-center rounded-full focus:outline-none cursor-pointer"
+                          data-build="dot"
+                          className="group relative flex h-11 w-11 items-center justify-center rounded-full cursor-pointer"
                         >
                           <span
-                            className={`h-5 w-5 lg:h-4 lg:w-4 rounded-full transition-transform duration-200 group-hover:scale-125 ${
+                            className={`h-5 w-5 rounded-full transition-transform duration-200 group-hover:scale-125 ${
                               active
                                 ? "scale-120 ring-2 ring-[#f2efe6] ring-offset-2 ring-offset-[#141414]"
-                                : "opacity-80 group-hover:opacity-100"
+                                : "opacity-85 group-hover:opacity-100"
                             }`}
                             style={{ backgroundColor: acc.hex }}
                           />
@@ -301,6 +307,7 @@ export const Hero: React.FC<HeroProps> = ({
                     type="button"
                     onClick={() => onNavigate("#work")}
                     data-inspectable="PRIMARY_CTA"
+                    data-build="button"
                     className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-[var(--accent)] px-6 py-3.5 font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.08em] text-[#0a0a0a] accent-transition transition-transform duration-200 hover:-translate-y-1 hover:-rotate-1 active:translate-y-0 cursor-pointer"
                   >
                     <span>{content.hero.primaryCta}</span>
@@ -325,6 +332,7 @@ export const Hero: React.FC<HeroProps> = ({
                     }
                     onClick={handleLinkedInClick}
                     data-inspectable="SECONDARY_CTA"
+                    data-build="button"
                     className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-[#262626] bg-[#141414] px-6 py-3.5 font-mono text-xs sm:text-sm font-medium uppercase tracking-[0.08em] text-[#f2efe6] transition-all duration-200 hover:-translate-y-1 hover:rotate-1 hover:border-[var(--accent)]"
                   >
                     <span>{content.hero.secondaryCta}</span>
@@ -334,24 +342,26 @@ export const Hero: React.FC<HeroProps> = ({
               </div>
             </WireframeReveal>
 
-            {/* Stats Row (3 slots from content.ts) */}
-            <WireframeReveal
-              reducedMotion={reducedMotion}
-              delay={0.16}
-              label="HERO_STATS"
-              className="order-3 lg:order-none"
-            >
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-3">
-                {content.hero.stats.map((stat, idx) => (
-                  <StatCounterCard
-                    key={idx}
-                    stat={stat}
-                    index={idx}
-                    reducedMotion={reducedMotion}
-                  />
-                ))}
-              </div>
-            </WireframeReveal>
+            {/* Stats Row (hidden if all values are placeholders) */}
+            {content.hero.stats.some((s) => !isPlaceholderToken(s.value)) && (
+              <WireframeReveal
+                reducedMotion={reducedMotion}
+                delay={0.16}
+                label="HERO_STATS"
+                className="order-3 lg:order-none"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-3">
+                  {content.hero.stats.map((stat, idx) => (
+                    <StatCounterCard
+                      key={idx}
+                      stat={stat}
+                      index={idx}
+                      reducedMotion={reducedMotion}
+                    />
+                  ))}
+                </div>
+              </WireframeReveal>
+            )}
           </div>
 
           {/* RIGHT COLUMN: Top-right 3 status lines + Circular Accent Portrait */}
@@ -365,6 +375,7 @@ export const Hero: React.FC<HeroProps> = ({
             >
               <div
                 data-inspectable="STATUS_LIST"
+                data-build="card"
                 className="rounded-lg border border-[#262626] bg-[#141414]/90 p-4 font-mono text-[11px] space-y-2"
               >
                 <div className="flex items-center justify-between border-b border-[#262626] pb-2 text-[10px] uppercase tracking-[0.14em] text-[#8a8a85]">
@@ -399,6 +410,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <div className="relative h-64 w-64 min-[390px]:h-72 min-[390px]:w-72 sm:h-76 sm:w-76 md:h-84 md:w-84 rounded-full p-2.5 border border-dashed border-[#343434]">
                   <div
                     data-inspectable="PORTRAIT_CIRCLE"
+                    data-build="portrait"
                     className="relative h-full w-full overflow-hidden rounded-full bg-[var(--accent)] accent-transition border-2 border-[#0a0a0a] shadow-[0_0_60px_rgba(var(--accent-rgb),0.18)]"
                   >
                     {!portraitFailed ? (

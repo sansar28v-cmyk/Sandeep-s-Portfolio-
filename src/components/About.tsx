@@ -67,9 +67,10 @@ export const About: React.FC<AboutProps> = ({ reducedMotion }) => {
   return (
     <section
       id="about"
+      data-build-section="about"
       className="relative border-b border-[#262626] py-16 md:py-28"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 md:px-10">
+      <div className="mx-auto max-w-[1320px] px-[clamp(16px,4vw,64px)]">
         {/* Eyebrow + Condensed Split Heading */}
         <div className="mb-8 sm:mb-12 md:mb-16 space-y-3">
           <span
@@ -78,11 +79,13 @@ export const About: React.FC<AboutProps> = ({ reducedMotion }) => {
           >
             {content.about.eyebrow}
           </span>
-          <SplitHeading
-            lines={[content.about.heading]}
-            reducedMotion={reducedMotion}
-            className="text-[2.65rem] min-[400px]:text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#f2efe6]"
-          />
+          <div data-build="heading">
+            <SplitHeading
+              lines={[content.about.heading]}
+              reducedMotion={reducedMotion}
+              className="text-[2.65rem] min-[400px]:text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#f2efe6]"
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-10 items-start">
@@ -93,7 +96,7 @@ export const About: React.FC<AboutProps> = ({ reducedMotion }) => {
               delay={0.06}
               label="ABOUT_COPY"
             >
-              <div className="rounded-xl border border-[#262626] bg-[#141414] p-5 sm:p-8 space-y-5">
+              <div data-build="card" className="rounded-xl border border-[#262626] bg-[#141414] p-5 sm:p-8 space-y-5">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <span
                     data-inspectable="EDUCATION_STICKER"
@@ -144,6 +147,7 @@ export const About: React.FC<AboutProps> = ({ reducedMotion }) => {
                     <div
                       key={idx}
                       data-inspectable={`TIMELINE_ENTRY_${idx + 1}`}
+                      data-build="timeline"
                       className="timeline-row relative rounded-xl border border-[#262626] bg-[#141414] p-4 sm:p-6 transition-colors hover:border-[var(--accent)]"
                     >
                       {/* Timeline Connector Node */}
