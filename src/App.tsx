@@ -19,7 +19,19 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function App() {
   const reducedMotion = useReducedMotion();
-  const preloaderDone = true;
+  const [preloaderDone, setPreloaderDone] = useState<boolean>(() =>
+    typeof window !== "undefined"
+      ? Boolean((window as unknown as Record<string, unknown>).__PRELOADER_DONE__)
+      : false
+  );
+  const [heroBuildReady, setHeroBuildReady] = useState<boolean>(() =>
+    typeof window !== "undefined"
+      ? Boolean(
+          (window as unknown as Record<string, unknown>).__PRELOADER_SLIDE_STARTED__ ||
+            (window as unknown as Record<string, unknown>).__PRELOADER_DONE__
+        )
+      : false
+  );
   const [activeAccent, setActiveAccent] = useState<AccentOption>(
     content.accents[0]
   );
@@ -46,9 +58,32 @@ export function App() {
     document.title = content.meta.siteTitle;
   }, []);
 
-  // Initialize Lenis smooth scroll synced to GSAP ticker
+  // Hand-off from inline #pre preloader: start Hero build 150ms after slide-up starts, Lenis after done
   useEffect(() => {
-    if (reducedMotion) {
+    let handoffTimer = 0;
+    const onSlideStart = () => {
+      handoffTimer = window.setTimeout(() => {
+        setHeroBuildReady(true);
+      }, 150);
+    };
+    const onDone = () => {
+      setHeroBuildReady(true);
+      setPreloaderDone(true);
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
+
+    window.addEventListener("portfolio:preloader-slide-start", onSlideStart);
+    window.addEventListener("portfolio:preloader-done", onDone);
+    return () => {
+      window.clearTimeout(handoffTimer);
+      window.removeEventListener("portfolio:preloader-slide-start", onSlideStart);
+      window.removeEventListener("portfolio:preloader-done", onDone);
+    };
+  }, []);
+
+  // Initialize Lenis smooth scroll synced to GSAP ticker (only after preloader is gone)
+  useEffect(() => {
+    if (reducedMotion || !preloaderDone) {
       lenisRef.current = null;
       return;
     }
@@ -74,7 +109,7 @@ export function App() {
       lenis.destroy();
       lenisRef.current = null;
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, preloaderDone]);
 
   // Listen for clicks on unfilled [[PLACEHOLDER]] links to show helpful guidance
   useEffect(() => {
@@ -131,6 +166,7 @@ export function App() {
       <CursorSwarm
         accentHex={activeAccent.hex}
         reducedMotion={reducedMotion}
+        heroBuildReady={heroBuildReady}
         finaleProgressRef={finaleProgressRef}
         onCursorCountChange={setCursorCount}
       />

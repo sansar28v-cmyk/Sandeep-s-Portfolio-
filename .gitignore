@@ -22,3 +22,5 @@ Thumbs.db
 
 # Audit screenshots
 audit/
+
+.vercel

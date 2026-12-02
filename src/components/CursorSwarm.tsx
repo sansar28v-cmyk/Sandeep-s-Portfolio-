@@ -5,6 +5,7 @@ import { CursorController, DebugSnapshot } from "../utils/cursorController";
 interface CursorSwarmProps {
   accentHex: string;
   reducedMotion: boolean;
+  heroBuildReady: boolean;
   finaleProgressRef: React.MutableRefObject<number>;
   onCursorCountChange: (count: number) => void;
 }
@@ -13,6 +14,7 @@ const POOL_SIZE = 24;
 
 export const CursorSwarm: React.FC<CursorSwarmProps> = ({
   reducedMotion,
+  heroBuildReady,
   finaleProgressRef,
   onCursorCountChange,
 }) => {
@@ -94,6 +96,10 @@ export const CursorSwarm: React.FC<CursorSwarmProps> = ({
       document.querySelectorAll<HTMLElement>("[data-build-section]")
     );
     controller.prepareAll(sections);
+
+    if (!heroBuildReady) {
+      return;
+    }
 
     const evaluateSections = () => {
       const vh = window.innerHeight;
@@ -188,14 +194,14 @@ export const CursorSwarm: React.FC<CursorSwarmProps> = ({
       window.removeEventListener("scroll", evaluateSections);
       window.removeEventListener("resize", evaluateSections);
     };
-  }, [count, isMobile, reducedMotion, finaleProgressRef]);
+  }, [count, isMobile, reducedMotion, heroBuildReady, finaleProgressRef]);
 
   if (reducedMotion || count === 0) return null;
 
   return (
     <>
       <div
-        className="fixed inset-0 z-[70] pointer-events-none overflow-hidden select-none"
+        className="fixed inset-0 z-[70] pointer-events-none overflow-hidden select-none cursor-swarm-root"
         aria-hidden="true"
       >
         {Array.from({ length: POOL_SIZE }, (_, idx) => (

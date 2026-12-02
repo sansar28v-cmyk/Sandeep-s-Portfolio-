@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="dark loading">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png?v=2" />
     <link rel="shortcut icon" href="/favicon.ico?v=2" />
     <link rel="apple-touch-icon" href="/favicon.png?v=2" />
-    <title>Sandeep V — AI Engineer & Full-Stack Developer</title>
+    <title>Sandeep V — AI Engineer &amp; Full-Stack Developer</title>
     <meta
       name="description"
       content="Portfolio of Sandeep V — AI Engineer and Full-Stack Developer based in Chennai, Tamil Nadu, India."
@@ -17,8 +17,228 @@
       href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <noscript><style>#pre{display:none!important}</style></noscript>
+    <style>
+      html.loading,
+      html.loading body {
+        overflow: hidden !important;
+      }
+      html.loading .cursor-swarm-root {
+        visibility: hidden !important;
+      }
+      #pre {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: var(--accent, #f5e600);
+        color: #0a0a0a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        transform: translateY(0);
+        opacity: 1;
+        transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.45s ease;
+        will-change: transform, opacity;
+      }
+      #pre-wrap {
+        display: inline-flex;
+        align-items: baseline;
+        line-height: 0.85;
+        user-select: none;
+      }
+      #pre-num {
+        font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+        font-size: clamp(6rem, 22vw, 22rem);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.03em;
+        color: #0a0a0a;
+      }
+      #pre-pct {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: clamp(1.25rem, 3.2vw, 3rem);
+        font-weight: 600;
+        margin-left: 0.15em;
+        color: #0a0a0a;
+      }
+      #pre-bar-track {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 4px;
+        background: rgba(10, 10, 10, 0.15);
+      }
+      #pre-bar {
+        width: 100%;
+        height: 100%;
+        background: #0a0a0a;
+        transform-origin: left center;
+        transform: scaleX(0);
+      }
+    </style>
   </head>
   <body class="bg-[#0a0a0a] text-[#f2efe6] antialiased selection:bg-[var(--accent)] selection:text-[#0a0a0a]">
+    <div id="pre" role="status" aria-label="Loading portfolio">
+      <div id="pre-wrap">
+        <span id="pre-num">0</span><span id="pre-pct">%</span>
+      </div>
+      <div id="pre-bar-track"><div id="pre-bar"></div></div>
+    </div>
+    <script>
+      (function () {
+        var MIN_MS = 1600;
+        var MAX_MS = 3500;
+        var REDUCED_MS = 800;
+        var HOLD_MS = 250;
+        var SLIDE_MS = 900;
+
+        if ("scrollRestoration" in history) {
+          history.scrollRestoration = "manual";
+        }
+        window.scrollTo(0, 0);
+
+        var pre = document.getElementById("pre");
+        var numEl = document.getElementById("pre-num");
+        var barEl = document.getElementById("pre-bar");
+        if (!pre || !numEl || !barEl) return;
+
+        var rafId = 0;
+        var holdTimer = 0;
+        var hideTimer = 0;
+
+        function startPreloader() {
+          cancelAnimationFrame(rafId);
+          clearTimeout(holdTimer);
+          clearTimeout(hideTimer);
+
+          var reduced =
+            window.matchMedia &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+          window.__PRELOADER_SLIDE_STARTED__ = false;
+          window.__PRELOADER_DONE__ = false;
+          window.__PRELOADER_START_TS__ = performance.now();
+          document.documentElement.classList.add("loading");
+          window.scrollTo(0, 0);
+
+          pre.style.display = "flex";
+          pre.style.transition = "none";
+          pre.style.transform = "translateY(0)";
+          pre.style.opacity = "1";
+          void pre.offsetHeight;
+          pre.style.transition = reduced
+            ? "opacity 0.4s ease"
+            : "transform 0.9s cubic-bezier(0.7, 0, 0.2, 1)";
+
+          numEl.textContent = "0";
+          barEl.style.transform = "scaleX(0)";
+
+          var domReady = document.readyState !== "loading";
+          var fontsReady = false;
+          var portraitReady = false;
+
+          if (!domReady) {
+            document.addEventListener(
+              "DOMContentLoaded",
+              function () {
+                domReady = true;
+              },
+              { once: true }
+            );
+          }
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(
+              function () {
+                fontsReady = true;
+              },
+              function () {
+                fontsReady = true;
+              }
+            );
+          } else {
+            fontsReady = true;
+          }
+          var img = new Image();
+          img.onload = function () {
+            portraitReady = true;
+          };
+          img.onerror = function () {
+            portraitReady = true;
+          };
+          img.src = "/images/portrait.png";
+
+          var start = performance.now();
+          var minMs = reduced ? REDUCED_MS : MIN_MS;
+          var maxMs = reduced ? REDUCED_MS : MAX_MS;
+          var lastInt = 0;
+          var finishing = false;
+
+          function rhythm(u) {
+            // Fast start (0..70), slows around 70..90, quick finish (90..100)
+            if (u < 0.45) return (u / 0.45) * 0.72;
+            if (u < 0.85) return 0.72 + ((u - 0.45) / 0.4) * 0.18;
+            return 0.9 + ((u - 0.85) / 0.15) * 0.1;
+          }
+
+          function step(now) {
+            var elapsed = now - start;
+            var assetsReady = domReady && fontsReady && portraitReady;
+            var rawT = Math.min(1, elapsed / minMs);
+            var targetPct = Math.floor(rhythm(rawT) * 99);
+
+            if (elapsed >= minMs && (assetsReady || elapsed >= maxMs)) {
+              targetPct = 100;
+            } else if (elapsed >= minMs && !assetsReady) {
+              // Hold between 92..99 until assets finish or MAX_MS hits
+              var extra = Math.min(1, (elapsed - minMs) / Math.max(1, maxMs - minMs));
+              targetPct = Math.min(99, 92 + Math.floor(extra * 7));
+            }
+
+            if (targetPct > lastInt) {
+              lastInt = targetPct;
+              numEl.textContent = String(lastInt);
+              barEl.style.transform = "scaleX(" + (lastInt / 100).toFixed(3) + ")";
+            }
+
+            if (lastInt >= 100 && !finishing) {
+              finishing = true;
+              window.__PRELOADER_LOAD_MS__ = Math.round(now - start);
+              holdTimer = window.setTimeout(function () {
+                window.__PRELOADER_SLIDE_STARTED__ = true;
+                window.dispatchEvent(new CustomEvent("portfolio:preloader-slide-start"));
+                if (reduced) {
+                  pre.style.opacity = "0";
+                } else {
+                  pre.style.transform = "translateY(-100%)";
+                }
+                hideTimer = window.setTimeout(
+                  function () {
+                    pre.style.display = "none";
+                    document.documentElement.classList.remove("loading");
+                    window.__PRELOADER_DONE__ = true;
+                    window.dispatchEvent(new CustomEvent("portfolio:preloader-done"));
+                  },
+                  reduced ? 420 : SLIDE_MS
+                );
+              }, HOLD_MS);
+              return;
+            }
+
+            rafId = requestAnimationFrame(step);
+          }
+
+          rafId = requestAnimationFrame(step);
+        }
+
+        startPreloader();
+        window.addEventListener("pageshow", function (e) {
+          if (e.persisted) {
+            startPreloader();
+          }
+        });
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

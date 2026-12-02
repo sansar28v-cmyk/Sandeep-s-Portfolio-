@@ -137,3 +137,22 @@ Playwright screenshots and DOM checks were captured across **360, 390, 430, 768,
 - `nameCheck`: `totalVisible: 24` inside `SANDEEP`
 - `portraitChecks` (3 scroll positions at `1440×900` + `390×844`): `totalVisible: 0`
 - `scrollBackTest`: `backToNameVisible: 24`, `backToPortraitVisible: 0`
+
+---
+
+## 8. V7 Yellow 0–100 Preloader & Hero Hand-Off
+
+- **Inline Critical HTML, CSS & Counter (`index.html`)**:
+  - Added `<html lang="en" class="dark loading">`, `<noscript><style>#pre{display:none!important}</style></noscript>`, inline critical styles for `#pre` (`position: fixed; inset: 0; z-index: 9999; background: var(--accent, #f5e600)`), `22vw` Anton counter `#pre-num` with fallback (`"Anton", Impact, "Arial Narrow", sans-serif`), `%` unit, and bottom progress bar `#pre-bar`.
+  - Tunable duration constants in `index.html` inline script: `MIN_MS = 1600`, `MAX_MS = 3500`, `REDUCED_MS = 800`, `HOLD_MS = 250`, `SLIDE_MS = 900`.
+  - Tracks real readiness (`DOMContentLoaded`, `document.fonts.ready`, `/images/portrait.png`), holds `250ms` at `100`, slides up (`translateY(-100%)`, `0.9s cubic-bezier(0.7, 0, 0.2, 1)`), hides (`display: none`), removes `loading` class, and restarts on `pageshow` (`event.persisted`).
+- **Hero Build & Lenis Hand-Off (`src/App.tsx`, `src/components/CursorSwarm.tsx`)**:
+  - `src/App.tsx` listens for `portfolio:preloader-slide-start` (+150ms delay) to set `heroBuildReady = true`, and `portfolio:preloader-done` to initialize `Lenis` smooth scroll.
+  - `src/components/CursorSwarm.tsx` hides cursors via `html.loading .cursor-swarm-root { visibility: hidden !important; }` and waits for `heroBuildReady` before starting the Hero build.
+
+### V7 Acceptance Results (`audit/v7/load-log.json`)
+- `errors`: `[]`
+- `timeline`: `#pre` yellow overlay visible at `100ms` (`count: 55`), `500ms` (`count: 93`), `1000ms` (`count: 100`), removed (`display: none`) by `1800ms` (`cursorsVis: visible`).
+- `5 reloads`: all showed preloader (`1602–1607ms`).
+- `Back navigation`: showed preloader (`1606ms`).
+- `Slow 3G + blocked portrait.png`: completed cleanly at `3501ms` (`display: none`).
